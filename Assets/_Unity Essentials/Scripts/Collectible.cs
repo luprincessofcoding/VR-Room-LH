@@ -8,11 +8,13 @@ public class Collectible : MonoBehaviour
 
     public float rotationSpeed;
     public GameObject onCollectEffect;
-    
+
+    private bool collected = false; // to avoid counting the same cheese twice
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -24,10 +26,12 @@ public class Collectible : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-
+        if (collected) return;
 
         if (other.CompareTag("Player"))
         {
+            collected = true;
+
             // Add or loose points to score
             if (GameManager.Instance != null)
             {
@@ -41,10 +45,10 @@ public class Collectible : MonoBehaviour
 
             Destroy(gameObject);
         }
-
-
-
-
-
     }
 }
+
+
+
+
+  
