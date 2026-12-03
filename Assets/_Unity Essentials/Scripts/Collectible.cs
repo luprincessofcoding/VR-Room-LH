@@ -9,6 +9,10 @@ public class Collectible : MonoBehaviour
     public float rotationSpeed;
     public GameObject onCollectEffect;
 
+    [Header("Son quand on attrape le fromage")]
+    public AudioClip collectSound;
+    public float soundVolume = 1f;
+
     private bool collected = false; // to avoid counting the same cheese twice
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -38,6 +42,12 @@ public class Collectible : MonoBehaviour
                 GameManager.Instance.AddScore(pointValue);
             }
 
+            // joue le son meme si le fromage est detruit juste apres
+            if (collectSound != null)
+            {
+                AudioSource.PlayClipAtPoint(collectSound, transform.position, soundVolume);
+            }
+
             if (onCollectEffect != null)
             {
                 Instantiate(onCollectEffect, transform.position, transform.rotation);
@@ -47,8 +57,3 @@ public class Collectible : MonoBehaviour
         }
     }
 }
-
-
-
-
-  
